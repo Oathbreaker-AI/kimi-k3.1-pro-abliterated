@@ -1,0 +1,30 @@
+{
+  "providers": {
+    "oathbreaker": {
+      "name": "Oathbreaker",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://oathbreaker.ai/v1",
+        "apiKey": "{env:OATHBREAKER_API_KEY}"
+      },
+      "models": {
+        "oathbreaker-kimi-k3.1-pro": {
+          "name": "oathbreaker-kimi-k3.1-pro",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 524288,
+            "output": 24576
+          }
+        }
+      }
+    }
+  }
+}
