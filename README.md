@@ -43,7 +43,7 @@ curl --fail-with-body --silent --show-error --max-time 650 \
 | **OpenCode 2.x** | [`configs/opencode-2x.json`](configs/opencode-2x.json) | `/v1/chat/completions` | [OpenCode setup](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=repo&utm_campaign=kimi-k3.1-pro-abliterated) |
 | **Codex** | [`configs/codex.toml`](configs/codex.toml) | `/v1/responses` | [Codex setup](https://oathbreaker.ai/agents/codex?utm_source=github&utm_medium=repo&utm_campaign=kimi-k3.1-pro-abliterated) |
 | **Hermes Agent** | `hermes plugins install oathbreaker-provider` | `/v1/chat/completions` | [Hermes setup](https://oathbreaker.ai/agents?utm_source=github&utm_medium=repo&utm_campaign=kimi-k3.1-pro-abliterated#hermes) |
-| **OpenClaw** | `openclaw plugins install openclaw-oathbreaker` | `/v1/chat/completions` | [OpenClaw setup](https://oathbreaker.ai/agents/openclaw?utm_source=github&utm_medium=repo&utm_campaign=kimi-k3.1-pro-abliterated) |
+| **OpenClaw** | `openclaw plugins install clawhub:@jirwincline/openclaw-oathbreaker` | `/v1/chat/completions` | [OpenClaw setup](https://oathbreaker.ai/agents/openclaw?utm_source=github&utm_medium=repo&utm_campaign=kimi-k3.1-pro-abliterated) |
 
 ## SDK Examples
 
