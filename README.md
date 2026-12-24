@@ -65,7 +65,7 @@ Evaluated with our open MIT harness ([Oathbreaker-AI/quality-report](https://git
 
 ## Verification
 
-Run local config and safety checks (no API key required):
+Check the setup files, limits and prices against the live model list (no API key required):
 
 ```sh
 node scripts/verify.mjs
