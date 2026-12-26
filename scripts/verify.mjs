@@ -64,6 +64,12 @@ const claude = read("configs/claude-code.sh");
 if (!claude.includes("ANTHROPIC_BASE_URL=https://oathbreaker.ai")) fail("configs/claude-code.sh: wrong base URL");
 if (!claude.includes(`ANTHROPIC_MODEL=${MODEL}`)) fail(`configs/claude-code.sh: ANTHROPIC_MODEL should be ${MODEL}`);
 if (!claude.includes('ANTHROPIC_AUTH_TOKEN="$OATHBREAKER_API_KEY"')) fail("configs/claude-code.sh: the key should come from OATHBREAKER_API_KEY");
+const guide = await fetch("https://oathbreaker.ai/connect.md", { signal: AbortSignal.timeout(20_000) });
+if (!guide.ok) throw new Error(`GET /connect.md answered HTTP ${guide.status}`);
+const compactAt = (text) => /CLAUDE_CODE_AUTO_COMPACT_WINDOW=(\d+)/.exec(text)?.[1];
+const wantCompact = compactAt(await guide.text());
+if (!wantCompact) fail("https://oathbreaker.ai/connect.md no longer gives CLAUDE_CODE_AUTO_COMPACT_WINDOW");
+else if (compactAt(claude) !== wantCompact) fail(`configs/claude-code.sh: CLAUDE_CODE_AUTO_COMPACT_WINDOW ${compactAt(claude)}, live guide ${wantCompact}`);
 
 // 4. README limits
 const readme = read("README.md");

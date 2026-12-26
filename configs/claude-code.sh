@@ -6,4 +6,4 @@ export ANTHROPIC_MODEL=oathbreaker-kimi-k3.1-pro
 export ANTHROPIC_DEFAULT_OPUS_MODEL=oathbreaker-kimi-k3.1-pro
 export ANTHROPIC_DEFAULT_SONNET_MODEL=oathbreaker-kimi-k3.1-pro
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=oathbreaker-kimi-k3.1-pro
-export CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000
