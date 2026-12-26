@@ -37,6 +37,9 @@ for (const [file, providersKey, optionsKey] of [
   const limit = provider?.models?.[MODEL]?.limit ?? {};
   if (limit.context !== live.context_length) fail(`${file}: context ${limit.context}, live ${live.context_length}`);
   if (limit.output !== live.max_output_tokens) fail(`${file}: output ${limit.output}, live ${live.max_output_tokens}`);
+  const entry = provider?.models?.[MODEL] ?? {};
+  const inputs = (providersKey === "provider" ? entry.modalities?.input : entry.capabilities?.input) ?? [];
+  if (inputs.includes("image") !== (live.architecture?.input_modalities?.includes("image") ?? false)) fail(`${file}: image input differs from the live list`);
 }
 
 // 2. Codex

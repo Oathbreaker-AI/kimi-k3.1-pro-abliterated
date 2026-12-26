@@ -6,6 +6,7 @@ Ready-to-run configs and minimal API examples for **Kimi K3.1 Pro Abliterated** 
 - **Base URL:** `https://oathbreaker.ai/v1` (or `https://oathbreaker.ai` for Anthropic Messages clients like Claude Code)
 - **API formats:** OpenAI Chat Completions (`/v1/chat/completions`), OpenAI Responses (`/v1/responses`), Anthropic Messages (`/v1/messages`)
 - **Limits:** `524,288`-token (`524K`) client planning window (`context_length` in `GET /v1/models`) inside a `1,048,576`-token (`1M`) estimated context budget (`6 MiB` max request body); `24,576` max output tokens (reasoning included; default `8,192`); streaming tool calling with up to `128` tools (`256 KiB` per tool call)
+- **Images:** reads PNG, JPEG, WebP and GIF, sent inside the request as base64 data URLs, up to `64` per request
 - **Pricing:** `$4.50` input / `$0.45` cached input / `$7.00` output per 1M tokens standard (`$3.38 / $0.338 / $5.25` for Builder & Operator members — 25% off)
 
 No jailbreak prompt is required: refusal behavior is reduced in the weights via abliteration. Oathbreaker's [acceptable-use terms](https://oathbreaker.ai/terms?utm_source=github&utm_medium=repo&utm_campaign=kimi-k3.1-pro-abliterated) apply (lawful, authorized use only).
